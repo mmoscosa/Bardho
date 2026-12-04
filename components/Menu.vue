@@ -1,12 +1,14 @@
 <template>
   <nav id="navbar">
-    <div class="ui age nag">
-      <span class="title" v-lang.utils.disclaimers.age></span>
-      <i class="close icon"></i>
-    </div>
-    <div class="ui cookie nag top branded">
-      <span class="title" v-lang.utils.disclaimers.cookies></span>
-      <i class="close icon"></i>
+    <div class="ui bottom nags" id="disclaimers">
+      <div class="ui age nag">
+        <span class="title" v-lang.utils.disclaimers.age></span>
+        <i class="close icon"></i>
+      </div>
+      <div class="ui cookie nag branded">
+        <span class="title" v-lang.utils.disclaimers.cookies></span>
+        <i class="close icon"></i>
+      </div>
     </div>
 
 
@@ -163,5 +165,19 @@ export default {
 
   .ui.nag.branded {
     background-color: @brandColor;
+  }
+
+  #disclaimers {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    .ui.nag {
+      opacity: 0.8;
+      &:hover {
+        opacity: 1;
+      }
+    }
   }
   </style>
